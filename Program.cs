@@ -1,2 +1,12 @@
-﻿new Aoc2026.Solutions.Day01().Solve();
+﻿// new Aoc2026.Solutions.Day01().Solve();
 new Aoc2026.Solutions.Day02().Solve();
+// new Aoc2026.Solutions.Day03().Solve();
+// new Aoc2026.Solutions.Day04().Solve();
+// new Aoc2026.Solutions.Day05().Solve();
+// new Aoc2026.Solutions.Day06().Solve();
+// new Aoc2026.Solutions.Day07().Solve();
+// new Aoc2026.Solutions.Day08().Solve();
+// new Aoc2026.Solutions.Day09().Solve();
+// new Aoc2026.Solutions.Day10().Solve();
+// new Aoc2026.Solutions.Day11().Solve();
+// new Aoc2026.Solutions.Day12().Solve();
