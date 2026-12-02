@@ -4,8 +4,8 @@ namespace Aoc2026.Utils;
 
 public abstract class Solution
 {
-    public abstract string Part1(string input);
-    public abstract string Part2(string input);
+    protected abstract string Part1(string input);
+    protected abstract string Part2(string input);
 
     private string GetInput(bool example, [CallerFilePath] string filePath = "") =>
         File.ReadAllText(

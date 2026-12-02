@@ -32,14 +32,14 @@ public class Day01 : Solution
         return ans;
     }
 
-    public override string Part1(string input)
+    protected override string Part1(string input)
     {
         var idsArr = GetIdsArr(input);
         idsArr.Sort((kv1, kv2) => kv2.Value - kv1.Value);
         return $"{GetAnswer(idsArr)}";
     }
 
-    public override string Part2(string input)
+    protected override string Part2(string input)
     {
         var idsArr = GetIdsArr(input);
         idsArr.Sort((kv1, kv2) => kv1.Value - kv2.Value);

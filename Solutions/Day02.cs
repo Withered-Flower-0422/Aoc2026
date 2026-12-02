@@ -34,9 +34,9 @@ public class Day02 : Solution
         return steps;
     }
 
-    public override string Part1(string input) => $"{GetSteps(input)}";
+    protected override string Part1(string input) => $"{GetSteps(input)}";
 
-    public override string Part2(string input)
+    protected override string Part2(string input)
     {
         const string pathWeight = "rvbgyo";
         StringBuilder sb = new();
