@@ -1,8 +1,8 @@
 ﻿using Aoc2026.Solutions;
 
-new Day01().Solve();
-new Day02().Solve();
-// new Day03().Solve();
+// new Day01().Solve();
+// new Day02().Solve();
+new Day03().Solve();
 // new Day04().Solve();
 // new Day05().Solve();
 // new Day06().Solve();

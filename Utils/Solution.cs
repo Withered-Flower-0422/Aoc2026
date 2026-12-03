@@ -23,9 +23,9 @@ public abstract class Solution
         {
             return func(input);
         }
-        catch
+        catch (Exception e)
         {
-            return "";
+            return $"{e}";
         }
     }
 
