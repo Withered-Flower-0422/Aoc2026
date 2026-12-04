@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Aoc2026.Utils;
 
 namespace Aoc2026.Solutions;
@@ -21,7 +22,7 @@ public class Day04 : Solution
             }
             return cost;
         }
-        throw new Exception("Can never reach here!");
+        throw new UnreachableException();
     }
 
     protected override string Part1(string input) => $"{input.Split("\r\n").Sum(GetCost)}";
