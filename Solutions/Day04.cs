@@ -11,17 +11,17 @@ public class Day04 : Solution
         {
             char[][] chunks = [.. barcode.Chunk(cost)];
 
-            var row = chunks.Length;
-            var col = chunks[0].Length;
-            var chars = new char[col];
-
-            for (var c = 0; c < col; c++)
-            for (var r = 0; r < row; r++)
-                if (c < chunks[r].Length && chunks[r][c] != '?')
-                    if (chars[c] == 0)
-                        chars[c] = chunks[r][c];
-                    else if (chars[c] != chunks[r][c])
-                        continue outer;
+            char curChar;
+            for (var c = 0; c < chunks[0].Length; c++)
+            {
+                curChar = '\0';
+                for (var r = 0; r < chunks.Length; r++)
+                    if (c < chunks[r].Length && chunks[r][c] != '?')
+                        if (curChar == '\0')
+                            curChar = chunks[r][c];
+                        else if (curChar != chunks[r][c])
+                            continue outer;
+            }
 
             return cost;
         }
