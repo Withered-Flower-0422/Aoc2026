@@ -9,23 +9,18 @@ public class Day04 : Solution
         outer:
         for (var cost = 1; cost <= barcode.Length; cost++)
         {
-            char[][] chunks = [.. barcode.Chunk(cost)];
-
-            char curChar;
-            for (var c = 0; c < chunks[0].Length; c++)
+            for (var c = 0; c < cost; c++)
             {
-                curChar = '\0';
-                for (var r = 0; r < chunks.Length; r++)
-                    if (c < chunks[r].Length && chunks[r][c] != '?')
+                var curChar = '\0';
+                for (var i = c; i < barcode.Length; i += cost)
+                    if (barcode[i] != '?')
                         if (curChar == '\0')
-                            curChar = chunks[r][c];
-                        else if (curChar != chunks[r][c])
+                            curChar = barcode[i];
+                        else if (curChar != barcode[i])
                             continue outer;
             }
-
             return cost;
         }
-
         throw new Exception("Can never reach here!");
     }
 
