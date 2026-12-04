@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
 namespace Aoc2026.Utils;
@@ -17,11 +18,14 @@ public abstract class Solution
             )
         );
 
-    private static string Safe(Func<string, string> func, string input)
+    private static string SafeAndTime(Func<string, string> func, string input)
     {
         try
         {
-            return func(input);
+            var sw = Stopwatch.StartNew();
+            var res = func(input);
+            sw.Stop();
+            return $"{res} ({sw.Elapsed.TotalMilliseconds} ms)";
         }
         catch (Exception e)
         {
@@ -34,11 +38,11 @@ public abstract class Solution
             $"""
             {GetType().Name}:
                 Part1:
-                    example: {Safe(Part1, GetInput(true))}
-                    puzzle: {Safe(Part1, GetInput(false))}
+                    example: {SafeAndTime(Part1, GetInput(true))}
+                    puzzle: {SafeAndTime(Part1, GetInput(false))}
                 Part2:
-                    example: {Safe(Part2, GetInput(true))}
-                    puzzle: {Safe(Part2, GetInput(false))}
+                    example: {SafeAndTime(Part2, GetInput(true))}
+                    puzzle: {SafeAndTime(Part2, GetInput(false))}
             """
         );
 }
