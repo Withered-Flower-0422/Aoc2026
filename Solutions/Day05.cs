@@ -7,33 +7,33 @@ namespace Aoc2026.Solutions;
 public partial class Day05 : Solution
 {
     [GeneratedRegex(@"^\[(\d)\]$")]
-    private static partial Regex _addDigitReg { get; }
+    private static partial Regex AddDigitReg { get; }
 
     [GeneratedRegex(@"^\[\*(\d)\]$")]
-    private static partial Regex _mulReg { get; }
+    private static partial Regex MulReg { get; }
 
     [GeneratedRegex(@"^\[/(\d)\]$")]
-    private static partial Regex _divReg { get; }
+    private static partial Regex DivReg { get; }
 
     [GeneratedRegex(@"^\[(\d)->(\d)\]$")]
-    private static partial Regex _replaceReg { get; }
+    private static partial Regex ReplaceReg { get; }
 
     [GeneratedRegex(@"^\[oct\]$")]
-    private static partial Regex _octReg { get; }
+    private static partial Regex OctReg { get; }
 
     [GeneratedRegex(@"^\[bksp\]$")]
-    private static partial Regex _bkspReg { get; }
+    private static partial Regex BkspReg { get; }
 
     private static readonly Dictionary<Regex, Func<Match, Func<int, int>>> _regMap = new()
     {
-        [_addDigitReg] = match => current => current * 10 + int.Parse(match.Groups[1].Value),
-        [_mulReg] = match => current => current * int.Parse(match.Groups[1].Value),
-        [_divReg] = match => current => current / int.Parse(match.Groups[1].Value),
-        [_replaceReg] = match =>
+        [AddDigitReg] = match => current => current * 10 + int.Parse(match.Groups[1].Value),
+        [MulReg] = match => current => current * int.Parse(match.Groups[1].Value),
+        [DivReg] = match => current => current / int.Parse(match.Groups[1].Value),
+        [ReplaceReg] = match =>
             current =>
                 int.Parse($"{current}".Replace(match.Groups[1].Value, match.Groups[2].Value)),
-        [_octReg] = match => current => int.Parse(Convert.ToString(current, 8)),
-        [_bkspReg] = match => current => current / 10,
+        [OctReg] = match => current => int.Parse(Convert.ToString(current, 8)),
+        [BkspReg] = match => current => current / 10,
     };
 
     private static Func<int, int> CreateButton(string button)
