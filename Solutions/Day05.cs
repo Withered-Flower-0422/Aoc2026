@@ -24,23 +24,21 @@ public partial class Day05 : Solution
     [GeneratedRegex(@"^\[bksp\]$")]
     private static partial Regex BkspReg { get; }
 
-    private static readonly Dictionary<Regex, Func<Match, Func<int, int>>> _regMap = new()
+    private static readonly Dictionary<Regex, Func<GroupCollection, Func<int, int>>> _regMap = new()
     {
-        [AddDigitReg] = match => current => current * 10 + int.Parse(match.Groups[1].Value),
-        [MulReg] = match => current => current * int.Parse(match.Groups[1].Value),
-        [DivReg] = match => current => current / int.Parse(match.Groups[1].Value),
-        [ReplaceReg] = match =>
-            current =>
-                int.Parse($"{current}".Replace(match.Groups[1].Value, match.Groups[2].Value)),
-        [OctReg] = match => current => int.Parse(Convert.ToString(current, 8)),
-        [BkspReg] = match => current => current / 10,
+        [AddDigitReg] = g => current => current * 10 + int.Parse(g[1].Value),
+        [MulReg] = g => current => current * int.Parse(g[1].Value),
+        [DivReg] = g => current => current / int.Parse(g[1].Value),
+        [ReplaceReg] = g => current => int.Parse($"{current}".Replace(g[1].Value, g[2].Value)),
+        [OctReg] = g => current => int.Parse(Convert.ToString(current, 8)),
+        [BkspReg] = g => current => current / 10,
     };
 
     private static Func<int, int> CreateButton(string button)
     {
         foreach (var (reg, func) in _regMap)
             if (reg.Match(button) is { Success: true } match)
-                return func(match);
+                return func(match.Groups);
 
         throw new UnreachableException();
     }
