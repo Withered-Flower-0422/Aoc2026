@@ -1,47 +1,21 @@
 using System.Diagnostics;
-using System.Text.RegularExpressions;
 using Aoc2026.Utils;
 
 namespace Aoc2026.Solutions;
 
-public partial class Day05 : Solution
+public class Day05 : Solution
 {
-    [GeneratedRegex(@"^\[(\d)\]$")]
-    private static partial Regex AddDigitReg { get; }
-
-    [GeneratedRegex(@"^\[\*(\d)\]$")]
-    private static partial Regex MulReg { get; }
-
-    [GeneratedRegex(@"^\[/(\d)\]$")]
-    private static partial Regex DivReg { get; }
-
-    [GeneratedRegex(@"^\[(\d)->(\d)\]$")]
-    private static partial Regex ReplaceReg { get; }
-
-    [GeneratedRegex(@"^\[oct\]$")]
-    private static partial Regex OctReg { get; }
-
-    [GeneratedRegex(@"^\[bksp\]$")]
-    private static partial Regex BkspReg { get; }
-
-    private static readonly Dictionary<Regex, Func<GroupCollection, Func<int, int>>> _regMap = new()
-    {
-        [AddDigitReg] = g => current => current * 10 + int.Parse(g[1].Value),
-        [MulReg] = g => current => current * int.Parse(g[1].Value),
-        [DivReg] = g => current => current / int.Parse(g[1].Value),
-        [ReplaceReg] = g => current => int.Parse($"{current}".Replace(g[1].Value, g[2].Value)),
-        [OctReg] = g => current => int.Parse(Convert.ToString(current, 8)),
-        [BkspReg] = g => current => current / 10,
-    };
-
-    private static Func<int, int> CreateButton(string button)
-    {
-        foreach (var (reg, func) in _regMap)
-            if (reg.Match(button) is { Success: true } match)
-                return func(match.Groups);
-
-        throw new UnreachableException();
-    }
+    private static Func<int, int> CreateButton(string button) =>
+        button[1..^1] switch
+        {
+            [var d] => c => c * 10 + (d - '0'),
+            ['*', var d] => c => c * (d - '0'),
+            ['/', var d] => c => c / (d - '0'),
+            [var d1, '-', '>', var d2] => c => int.Parse($"{c}".Replace(d1, d2)),
+            "oct" => c => int.Parse(Convert.ToString(c, 8)),
+            "bksp" => c => c / 10,
+            _ => throw new UnreachableException(),
+        };
 
     protected override string Part1(string input)
     {
