@@ -40,6 +40,7 @@ public class Day05 : Solution
 
     protected override string Part2(string input)
     {
+        const int maxResult = 10000;
         var buttons = input.Split(" ").Select(CreateButton).ToArray();
         var res = new HashSet<int>();
 
@@ -54,7 +55,7 @@ public class Day05 : Solution
             foreach (var btn in buttons)
             {
                 var r = btn(num);
-                if (r < 10000)
+                if (r < maxResult)
                     q.Enqueue(r);
             }
         }
