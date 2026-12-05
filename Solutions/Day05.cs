@@ -20,7 +20,7 @@ public class Day05 : Solution
     protected override string Part1(string input)
     {
         const int maxRound = 3;
-        var buttons = input.Split(" ").Select(CreateButton).ToArray();
+        var buttons = input.Split(' ').Select(CreateButton).ToArray();
         var res = new HashSet<int>();
 
         var q = new Queue<(int, int)>([(0, 0)]);
@@ -41,7 +41,7 @@ public class Day05 : Solution
     protected override string Part2(string input)
     {
         const int maxResult = 10000;
-        var buttons = input.Split(" ").Select(CreateButton).ToArray();
+        var buttons = input.Split(' ').Select(CreateButton).ToArray();
         var res = new HashSet<int>();
 
         var q = new Queue<int>([0]);
