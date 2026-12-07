@@ -57,9 +57,9 @@ public class Day06 : Solution
 
     protected override string Part2(string input)
     {
-        var lights = PlotLights(input.Split("\r\n"));
-        var n = (int)Math.Sqrt(lights.Count);
-        var layer = 0;
+        // var lights = PlotLights(input.Split("\r\n"));
+        // var n = (int)Math.Sqrt(lights.Count);
+        // var layer = 0;
 
         throw new NotImplementedException();
     }
