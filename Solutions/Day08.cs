@@ -17,7 +17,7 @@ public class Day08 : Solution
             return (int)currentIndex;
 
         var n = currentIndex - originalLength;
-        var t = (long)Math.Floor((Math.Sqrt(8 * n + 1) - 1) / 2);
+        var t = (long)((Math.Sqrt(8 * n + 1) - 1) / 2);
         var a = (t + 1) * (t + 2) / 2 - n - 1;
         return FindOriginalIndex(originalLength, t + a);
     }
