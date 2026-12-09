@@ -67,13 +67,13 @@ public class Day09 : Solution
             switch ((trues.Count, falses.Count))
             {
                 case (2, _):
-                    c = _dirMap[trues[0]].Intersect(_dirMap[trues[1]]).ToArray()[0];
+                    c = _dirMap[trues[0]].Intersect(_dirMap[trues[1]]).First();
                     return true;
                 case (1, 2):
-                    c = _dirMap[trues[0]].Intersect(_dirMap[unknowns[0]]).ToArray()[0];
+                    c = _dirMap[trues[0]].Intersect(_dirMap[unknowns[0]]).First();
                     return true;
                 case (0, 2):
-                    c = _dirMap[unknowns[0]].Intersect(_dirMap[unknowns[1]]).ToArray()[0];
+                    c = _dirMap[unknowns[0]].Intersect(_dirMap[unknowns[1]]).First();
                     return true;
                 default:
                     c = '.';

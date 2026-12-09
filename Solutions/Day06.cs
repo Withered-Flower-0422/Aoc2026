@@ -52,7 +52,7 @@ public class Day06 : Solution
                 cleared.UnionWith(lights[l]);
         }
 
-        return $"{lights.Keys.Except(cleared).ToArray()[0]}";
+        return $"{lights.Keys.Except(cleared).First()}";
     }
 
     protected override string Part2(string input)
