@@ -77,32 +77,21 @@ public class Day10 : Solution
         {
             var (row, col, robots) = GetAreaInfo(area);
             var starts = robots.Keys.ToArray();
+            var startsStr = string.Join("", starts);
             var ends = robots.Values.ToArray();
-            var len = starts.Length;
+            var endsStr = string.Join("", ends);
+            var len = robots.Count;
 
-            var seen = new HashSet<string>();
-            var q = new Queue<((int, int)[], int, string)>([(starts, 0, string.Join("", starts))]);
+            var gScore = new Dictionary<string, int>() { [startsStr] = 0 };
+            var q = new PriorityQueue<(int, int)[], int>([(starts, H(starts))]);
+
             while (true)
             {
-                var (curs, step, cursStr) = q.Dequeue();
-                var allShelter = true;
-                for (var i = 0; i < len; i++)
-                    if (curs[i] != ends[i])
-                    {
-                        allShelter = false;
-                        break;
-                    }
-                if (allShelter)
-                {
-                    Console.WriteLine(step);
-                    return step;
-                }
-                seen.Add(cursStr);
-
-                if (seen.Count % 200000 == 0)
-                {
-                    Console.WriteLine(seen.Count);
-                }
+                var curs = q.Dequeue();
+                var cursStr = string.Join("", curs);
+                var g = gScore[cursStr];
+                if (cursStr == endsStr)
+                    return g;
 
                 foreach (var (dx, dy) in _dirs)
                 {
@@ -115,10 +104,26 @@ public class Day10 : Solution
                         next[i] = area[nx][ny] == '#' ? (x, y) : (nx, ny);
                     }
 
-                    var nStr = string.Join("", next);
-                    if (!seen.Contains(nStr))
-                        q.Enqueue((next, step + 1, nStr));
+                    var nextStr = string.Join("", next);
+                    var ng = g + 1;
+                    if (gScore.TryGetValue(nextStr, out var known) && known <= ng)
+                        continue;
+
+                    gScore[nextStr] = ng;
+                    q.Enqueue(next, ng + H(next));
                 }
+            }
+
+            int H((int, int)[] curs)
+            {
+                var diffs = new int[len];
+                for (var i = 0; i < len; i++)
+                {
+                    var (ax, ay) = curs[i];
+                    var (bx, by) = ends[i];
+                    diffs[i] = Math.Abs(ax - bx) + Math.Abs(ay - by);
+                }
+                return diffs.Max();
             }
         }
     }
