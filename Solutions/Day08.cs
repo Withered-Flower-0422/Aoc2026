@@ -7,7 +7,7 @@ public class Day08 : Solution
 {
     private static (string, int, int) ParseInput(string input)
     {
-        var data = input.Split("\r\n").Select(line => line.Split(": ")[1]).ToArray();
+        var data = input.Split(Environment.NewLine).Select(line => line.Split(": ")[1]).ToArray();
         return (data[0], int.Parse(data[1]) - 1, int.Parse(data[2]));
     }
 

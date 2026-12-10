@@ -26,7 +26,7 @@ public class Day09 : Solution
 
     protected override string Part1(string input)
     {
-        var mainboard = input.Split("\r\n").Select(line => line.ToArray()).ToArray();
+        var mainboard = input.Split(Environment.NewLine).Select(line => line.ToArray()).ToArray();
         var row = mainboard.Length;
         var col = mainboard[0].Length;
 

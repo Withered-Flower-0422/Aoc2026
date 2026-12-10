@@ -27,7 +27,7 @@ public partial class Day07 : Solution
     {
         var locations = new Dictionary<string, Location>();
 
-        foreach (var ins in instructions.Split("\r\n"))
+        foreach (var ins in instructions.Split(Environment.NewLine))
         {
             if (LocationReg.Match(ins) is { Success: true } m1)
             {

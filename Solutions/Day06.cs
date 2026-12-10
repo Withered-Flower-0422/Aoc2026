@@ -36,7 +36,7 @@ public class Day06 : Solution
 
     protected override string Part1(string input)
     {
-        var lights = PlotLights(input.Split("\r\n"));
+        var lights = PlotLights(input.Split(Environment.NewLine));
         var cleared = new HashSet<int>();
 
         while (cleared.Count != lights.Count - 1)
@@ -57,7 +57,7 @@ public class Day06 : Solution
 
     protected override string Part2(string input)
     {
-        // var lights = PlotLights(input.Split("\r\n"));
+        // var lights = PlotLights(input.Split(Environment.NewLine));
         // var n = (int)Math.Sqrt(lights.Count);
         // var layer = 0;
 

@@ -25,7 +25,7 @@ public class Day04 : Solution
         throw new UnreachableException();
     }
 
-    protected override string Part1(string input) => $"{input.Split("\r\n").Sum(GetCost)}";
+    protected override string Part1(string input) => $"{input.Split(Environment.NewLine).Sum(GetCost)}";
 
-    protected override string Part2(string input) => $"{GetCost(input.Replace("\r\n", ""))}";
+    protected override string Part2(string input) => $"{GetCost(input.Replace(Environment.NewLine, ""))}";
 }
