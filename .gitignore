@@ -2,4 +2,5 @@ bin
 obj
 
 OthersSolutions
+PythonDLLPath.txt
 *.code-workspace

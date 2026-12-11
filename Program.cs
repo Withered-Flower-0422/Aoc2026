@@ -1,14 +1,17 @@
 ﻿using Aoc2026.Solutions;
+using static Aoc2026.Utils.Aoc2026;
 
-// new Day01().Solve();
-// new Day02().Solve();
-// new Day03().Solve();
-// new Day04().Solve();
-// new Day05().Solve();
-// new Day06().Solve();
-// new Day07().Solve();
-// new Day08().Solve();
-// new Day09().Solve();
-new Day10().Solve();
-// new Day11().Solve();
-// new Day12().Solve();
+Solve([
+    // new Day01(),
+    // new Day02(),
+    // new Day03(),
+    // new Day04(),
+    // new Day05(),
+    // new Day06(),
+    // new Day07(),
+    // new Day08(),
+    // new Day09(),
+    // new Day10(),
+    new Day11(),
+    // new Day12(),
+]);
