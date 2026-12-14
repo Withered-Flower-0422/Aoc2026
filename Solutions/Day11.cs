@@ -71,7 +71,7 @@ public class Day11 : Solution
             newRanges.Sort();
 
             ranges.Clear();
-            (long, long) r1 = newRanges[0];
+            var r1 = newRanges[0];
             for (var i = 1; i < newRanges.Count; i++)
             {
                 var r2 = newRanges[i];
