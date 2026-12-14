@@ -1,4 +1,3 @@
-using System.Diagnostics.CodeAnalysis;
 using Aoc2026.Utils;
 using Python.Runtime;
 
@@ -56,7 +55,7 @@ public class Day11 : Solution
                         low = Math.Max(low, condVal);
                         newHigh = Math.Min(newHigh, condVal - 1);
                     }
-                    else if (cond == '>')
+                    else
                     {
                         high = Math.Min(high, condVal);
                         newLow = Math.Max(newLow, condVal + 1);
@@ -69,7 +68,7 @@ public class Day11 : Solution
                         newRanges.Add((newLow, newHigh));
                 }
             }
-            newRanges.Sort((r1, r2) => (int)(r1.Item1 - r2.Item1));
+            newRanges.Sort();
 
             ranges.Clear();
             (long, long) r1 = newRanges[0];
@@ -79,7 +78,7 @@ public class Day11 : Solution
 
                 if (TryMerge(r1, r2, out var m))
                 {
-                    r1 = m.Value;
+                    r1 = m;
                 }
                 else
                 {
@@ -90,13 +89,9 @@ public class Day11 : Solution
             ranges.Add(r1);
         }
 
-        return $"{ranges.Sum(r => r.Item2 - r.Item1 + 1)}";
+        return $"{ranges.Sum(static r => r.Item2 - r.Item1 + 1)}";
 
-        static bool TryMerge(
-            (long, long) r1,
-            (long, long) r2,
-            [NotNullWhen(true)] out (long, long)? r
-        )
+        static bool TryMerge((long, long) r1, (long, long) r2, out (long, long) r)
         {
             (long, long) left;
             (long, long) right;
@@ -114,7 +109,7 @@ public class Day11 : Solution
 
             if (left.Item2 < right.Item1 - 1)
             {
-                r = null;
+                r = default;
                 return false;
             }
             else
