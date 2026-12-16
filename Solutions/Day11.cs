@@ -3,9 +3,9 @@ using Python.Runtime;
 
 namespace Aoc2026.Solutions;
 
-public class Day11 : Solution
+public class Day11 : Solution<long>
 {
-    protected override string Part1(string input)
+    protected override long Part1(string input)
     {
         using PyModule scope = Py.CreateScope();
         scope.Set("inputs", input.ToPython());
@@ -18,10 +18,10 @@ public class Day11 : Solution
                 exec(ins)
             """
         );
-        return $"{scope.Get<int>("acc")}";
+        return scope.Get<int>("acc");
     }
 
-    protected override string Part2(string input)
+    protected override long Part2(string input)
     {
         var ranges = new List<(long, long)>([(2026, 2026)]);
 
@@ -89,7 +89,7 @@ public class Day11 : Solution
             ranges.Add(r1);
         }
 
-        return $"{ranges.Sum(static r => r.Item2 - r.Item1 + 1)}";
+        return ranges.Sum(static r => r.Item2 - r.Item1 + 1);
 
         static bool TryMerge((long, long) r1, (long, long) r2, out (long, long) r)
         {

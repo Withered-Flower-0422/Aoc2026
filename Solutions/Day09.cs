@@ -2,7 +2,7 @@ using Aoc2026.Utils;
 
 namespace Aoc2026.Solutions;
 
-public class Day09 : Solution
+public class Day09 : Solution<long>
 {
     private readonly Dictionary<(int, int), HashSet<char>> _dirMap = new()
     {
@@ -24,9 +24,12 @@ public class Day09 : Solution
         ['J'] = 13,
     };
 
-    protected override string Part1(string input)
+    protected override long Part1(string input)
     {
-        var mainboard = input.Split(Environment.NewLine).Select(line => line.ToArray()).ToArray();
+        var mainboard = input
+            .Split(Environment.NewLine)
+            .Select(static line => line.ToArray())
+            .ToArray();
         var row = mainboard.Length;
         var col = mainboard[0].Length;
 
@@ -40,11 +43,11 @@ public class Day09 : Solution
                     changed = true;
         }
 
-        long costs = 0;
+        var costs = 0L;
         for (var r = 0; r < row; r++)
         for (var c = 0; c < col; c++)
             costs += (1 + r + 1000 * c) * _costMap[mainboard[r][c]];
-        return $"{costs}";
+        return costs;
 
         bool Deduce(int x, int y, out char c)
         {
@@ -82,7 +85,7 @@ public class Day09 : Solution
         }
     }
 
-    protected override string Part2(string input)
+    protected override long Part2(string input)
     {
         throw new NotImplementedException();
     }

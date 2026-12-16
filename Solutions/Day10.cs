@@ -2,7 +2,7 @@ using Aoc2026.Utils;
 
 namespace Aoc2026.Solutions;
 
-public class Day10 : Solution
+public class Day10 : Solution<long>
 {
     private static readonly HashSet<(int, int)> _dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)];
 
@@ -28,12 +28,12 @@ public class Day10 : Solution
         return (row, col, rs);
     }
 
-    protected override string Part1(string input)
+    protected override long Part1(string input)
     {
         var res = 1L;
         foreach (var area in input.Split(Environment.NewLine + Environment.NewLine))
             res *= GetInstructions(area.Split(Environment.NewLine));
-        return $"{res}";
+        return res;
 
         static int GetInstructions(string[] area)
         {
@@ -66,12 +66,12 @@ public class Day10 : Solution
         }
     }
 
-    protected override string Part2(string input)
+    protected override long Part2(string input)
     {
         var res = 1L;
         foreach (var area in input.Split(Environment.NewLine + Environment.NewLine))
             res *= GetInstruction(area.Split(Environment.NewLine));
-        return $"{res}";
+        return res;
 
         static int GetInstruction(string[] area)
         {

@@ -3,7 +3,7 @@ using Aoc2026.Utils;
 
 namespace Aoc2026.Solutions;
 
-public class Day04 : Solution
+public class Day04 : Solution<int>
 {
     private static int GetCost(string barcode)
     {
@@ -25,7 +25,7 @@ public class Day04 : Solution
         throw new UnreachableException();
     }
 
-    protected override string Part1(string input) => $"{input.Split(Environment.NewLine).Sum(GetCost)}";
+    protected override int Part1(string input) => input.Split(Environment.NewLine).Sum(GetCost);
 
-    protected override string Part2(string input) => $"{GetCost(input.Replace(Environment.NewLine, ""))}";
+    protected override int Part2(string input) => GetCost(input.Replace(Environment.NewLine, ""));
 }

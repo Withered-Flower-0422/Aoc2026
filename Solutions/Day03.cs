@@ -2,9 +2,9 @@ using Aoc2026.Utils;
 
 namespace Aoc2026.Solutions;
 
-public class Day03 : Solution
+public class Day03 : Solution<int>
 {
-    protected override string Part1(string input)
+    protected override int Part1(string input)
     {
         var grid = input.Split('\n');
         var len = grid.Length;
@@ -22,10 +22,10 @@ public class Day03 : Solution
                     )
                         count++;
 
-        return $"{count}";
+        return count;
     }
 
-    protected override string Part2(string input)
+    protected override int Part2(string input)
     {
         var hashes = new List<(int, int)>();
         var squares = new HashSet<((int, int), (int, int), (int, int), (int, int))>();
@@ -48,14 +48,7 @@ public class Day03 : Solution
         )
         {
             List<(int, int)> x = [a, b, c, d];
-            x.Sort(
-                (a, b) =>
-                {
-                    var (xa, ya) = a;
-                    var (xb, yb) = b;
-                    return xa == xb ? yb - ya : xb - xa;
-                }
-            );
+            x.Sort();
             return (x[0], x[1], x[2], x[3]);
         }
 
@@ -88,6 +81,6 @@ public class Day03 : Solution
             }
         }
 
-        return $"{squares.Count}";
+        return squares.Count;
     }
 }

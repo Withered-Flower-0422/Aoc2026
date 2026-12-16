@@ -3,11 +3,14 @@ using Aoc2026.Utils;
 
 namespace Aoc2026.Solutions;
 
-public class Day08 : Solution
+public class Day08 : Solution<string>
 {
     private static (string, int, int) ParseInput(string input)
     {
-        var data = input.Split(Environment.NewLine).Select(line => line.Split(": ")[1]).ToArray();
+        var data = input
+            .Split(Environment.NewLine)
+            .Select(static line => line.Split(": ")[1])
+            .ToArray();
         return (data[0], int.Parse(data[1]) - 1, int.Parse(data[2]));
     }
 

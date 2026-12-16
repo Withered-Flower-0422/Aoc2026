@@ -3,7 +3,7 @@ using Aoc2026.Utils;
 
 namespace Aoc2026.Solutions;
 
-public class Day02 : Solution
+public class Day02 : Solution<int>
 {
     private Dictionary<string, int> StepMap
     {
@@ -34,17 +34,17 @@ public class Day02 : Solution
         return steps;
     }
 
-    protected override string Part1(string input) => $"{GetSteps(input)}";
+    protected override int Part1(string input) => GetSteps(input);
 
-    protected override string Part2(string input)
+    protected override int Part2(string input)
     {
         const string pathWeight = "rvbgyo";
         StringBuilder sb = new();
-        var counts = input.CountBy(c => c).ToDictionary();
+        var counts = input.CountBy(static c => c).ToDictionary();
         foreach (var p in pathWeight)
             if (counts.TryGetValue(p, out var i))
                 sb.Append(p, i);
 
-        return $"{GetSteps(sb.ToString())}";
+        return GetSteps(sb.ToString());
     }
 }

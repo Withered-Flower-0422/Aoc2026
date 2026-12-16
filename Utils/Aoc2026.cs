@@ -5,7 +5,7 @@ namespace Aoc2026.Utils;
 
 public static class Aoc2026
 {
-    public static void Solve(Solution[] days)
+    public static void Solve(ISolution[] days)
     {
         if (days.Any(day => day is Day11))
         {

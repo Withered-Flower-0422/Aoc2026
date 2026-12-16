@@ -2,7 +2,7 @@ using Aoc2026.Utils;
 
 namespace Aoc2026.Solutions;
 
-public class Day01 : Solution
+public class Day01 : Solution<int>
 {
     private static List<KeyValuePair<int, int>> GetIdsArr(string input)
     {
@@ -32,17 +32,17 @@ public class Day01 : Solution
         return ans;
     }
 
-    protected override string Part1(string input)
+    protected override int Part1(string input)
     {
         var idsArr = GetIdsArr(input);
-        idsArr.Sort((kv1, kv2) => kv2.Value - kv1.Value);
-        return $"{GetAnswer(idsArr)}";
+        idsArr.Sort(static (kv1, kv2) => kv2.Value - kv1.Value);
+        return GetAnswer(idsArr);
     }
 
-    protected override string Part2(string input)
+    protected override int Part2(string input)
     {
         var idsArr = GetIdsArr(input);
-        idsArr.Sort((kv1, kv2) => kv1.Value - kv2.Value);
-        return $"{GetAnswer(idsArr)}";
+        idsArr.Sort(static (kv1, kv2) => kv1.Value - kv2.Value);
+        return GetAnswer(idsArr);
     }
 }

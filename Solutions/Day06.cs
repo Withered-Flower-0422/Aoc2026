@@ -2,7 +2,7 @@ using Aoc2026.Utils;
 
 namespace Aoc2026.Solutions;
 
-public class Day06 : Solution
+public class Day06 : Solution<int>
 {
     private static Dictionary<int, HashSet<int>> PlotLights(string[] instructions)
     {
@@ -34,7 +34,7 @@ public class Day06 : Solution
         }
     }
 
-    protected override string Part1(string input)
+    protected override int Part1(string input)
     {
         var lights = PlotLights(input.Split(Environment.NewLine));
         var cleared = new HashSet<int>();
@@ -52,10 +52,10 @@ public class Day06 : Solution
                 cleared.UnionWith(lights[l]);
         }
 
-        return $"{lights.Keys.Except(cleared).First()}";
+        return lights.Keys.Except(cleared).First();
     }
 
-    protected override string Part2(string input)
+    protected override int Part2(string input)
     {
         // var lights = PlotLights(input.Split(Environment.NewLine));
         // var n = (int)Math.Sqrt(lights.Count);

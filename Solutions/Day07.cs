@@ -3,7 +3,7 @@ using Aoc2026.Utils;
 
 namespace Aoc2026.Solutions;
 
-public partial class Day07 : Solution
+public partial class Day07 : Solution<string>
 {
     private class Location
     {

@@ -3,7 +3,7 @@ using Aoc2026.Utils;
 
 namespace Aoc2026.Solutions;
 
-public class Day05 : Solution
+public class Day05 : Solution<int>
 {
     private static Func<int, int> CreateButton(string button) =>
         button[1..^1] switch
@@ -17,7 +17,7 @@ public class Day05 : Solution
             _ => throw new UnreachableException(),
         };
 
-    protected override string Part1(string input)
+    protected override int Part1(string input)
     {
         const int maxRound = 3;
         var buttons = input.Split(' ').Select(CreateButton).ToArray();
@@ -35,10 +35,10 @@ public class Day05 : Solution
                 q.Enqueue((btn(num), round + 1));
         }
 
-        return $"{res.Sum()}";
+        return res.Sum();
     }
 
-    protected override string Part2(string input)
+    protected override int Part2(string input)
     {
         const int maxResult = 10000;
         var buttons = input.Split(' ').Select(CreateButton).ToArray();
@@ -60,6 +60,6 @@ public class Day05 : Solution
             }
         }
 
-        return $"{res.Sum()}";
+        return res.Sum();
     }
 }

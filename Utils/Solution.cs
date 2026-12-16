@@ -3,10 +3,15 @@ using System.Runtime.CompilerServices;
 
 namespace Aoc2026.Utils;
 
-public abstract class Solution
+public interface ISolution
 {
-    protected abstract string Part1(string input);
-    protected abstract string Part2(string input);
+    public void Solve();
+}
+
+public abstract class Solution<T> : ISolution
+{
+    protected abstract T Part1(string input);
+    protected abstract T Part2(string input);
 
     private string GetInput(bool example, [CallerFilePath] string filePath = "") =>
         File.ReadAllText(
@@ -18,7 +23,7 @@ public abstract class Solution
             )
         );
 
-    private static string SafeAndTime(Func<string, string> func, string input)
+    private static string SafeAndTime(Func<string, T> func, string input)
     {
         try
         {
