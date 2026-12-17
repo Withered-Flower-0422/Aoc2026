@@ -1,6 +1,5 @@
 using Aoc2026.Utils;
 using static System.Environment;
-using static Aoc2026.Solutions.Day12.Room.Mundane.Side;
 
 namespace Aoc2026.Solutions;
 
@@ -8,6 +7,7 @@ public class Day12 : Solution<string>
 {
     public class Room(string[] rec, string[] mun)
     {
+        private static readonly HashSet<(int, int)> _dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)];
         public Recursive Rec { get; } = new(rec);
         public Mundane Mun { get; } = new(mun);
 
@@ -31,41 +31,30 @@ public class Day12 : Solution<string>
 
         public class Mundane : BaseRoom<bool[,]>
         {
-            public enum Side
-            {
-                North,
-                East,
-                West,
-                South,
-            }
-
-            public Dictionary<Side, (int, int)> DoorsCoord { get; }
-
-            private static readonly HashSet<(int, int)> _dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)];
-            private readonly Dictionary<(Side, Side), int> _minCost = [];
-            public int this[Side from, Side to] =>
-                _minCost.TryGetValue((from, to), out var cost)
-                    ? cost
-                    : _minCost[(to, from)] = _minCost[(from, to)] =
-                        GetMinCost(DoorsCoord[from], DoorsCoord[to]);
+            public int[,] MinCosts { get; } = new int[4, 4];
 
             public Mundane(string[] recursive)
                 : base(recursive)
             {
                 var maxSize = Size - 1;
                 var midSize = maxSize / 2;
-                DoorsCoord = new()
-                {
-                    [North] = (0, midSize),
-                    [South] = (maxSize, midSize),
-                    [West] = (midSize, 0),
-                    [East] = (midSize, maxSize),
-                };
+                (int, int)[] doorsCoord =
+                [
+                    (0, midSize),
+                    (midSize, maxSize),
+                    (maxSize, midSize),
+                    (midSize, 0),
+                ];
 
                 Room = new bool[Size, Size];
                 for (var i = 0; i < Size; i++)
                 for (var j = 0; j < Size; j++)
                     Room[i, j] = recursive[i][j] == '.';
+
+                for (var i = 0; i < 4; i++)
+                for (var j = i; j < 4; j++)
+                    if (i != j)
+                        MinCosts[j, i] = MinCosts[i, j] = GetMinCost(doorsCoord[i], doorsCoord[j]);
             }
 
             private int GetMinCost((int, int) from, (int, int) to)
@@ -97,11 +86,7 @@ public class Day12 : Solution<string>
 
     private long Part1(Dictionary<char, Room> schematic)
     {
-        foreach (var (name, room) in schematic)
-        {
-            var x = room.Mun[East, West];
-            Console.WriteLine($"{name}: {x}");
-        }
+        foreach (var (name, room) in schematic) { }
         return 0;
     }
 
