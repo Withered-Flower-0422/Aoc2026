@@ -1,3 +1,4 @@
+using System.Numerics;
 using Aoc2026.Utils;
 
 namespace Aoc2026.Solutions;
@@ -14,14 +15,23 @@ public class Day09 : Solution<long>
 
     private readonly Dictionary<char, int> _costMap = new()
     {
-        ['.'] = 0,
-        ['#'] = 0,
         ['|'] = 2,
         ['-'] = 3,
         ['F'] = 5,
         ['7'] = 7,
         ['L'] = 11,
         ['J'] = 13,
+    };
+
+    private readonly Dictionary<char, HashSet<Complex>> _dirs = new()
+    {
+        ['|'] = [-1, 1],
+        ['-'] = [new(0, -1), new(0, 1)],
+        ['F'] = [1, new(0, 1)],
+        ['7'] = [1, new(0, -1)],
+        ['L'] = [-1, new(0, 1)],
+        ['J'] = [-1, new(0, -1)],
+        ['.'] = [-1, 1, new(0, -1), new(0, 1)],
     };
 
     protected override long Part1(string input)
@@ -46,7 +56,8 @@ public class Day09 : Solution<long>
         var costs = 0L;
         for (var r = 0; r < row; r++)
         for (var c = 0; c < col; c++)
-            costs += (1 + r + 1000 * c) * _costMap[mainboard[r][c]];
+            if (_costMap.TryGetValue(mainboard[r][c], out var cost))
+                costs += (1 + r + 1000 * c) * cost;
         return costs;
 
         bool Deduce(int x, int y, out char c)
@@ -87,6 +98,13 @@ public class Day09 : Solution<long>
 
     protected override long Part2(string input)
     {
-        throw new NotImplementedException();
+        var mainboard = input
+            .Split(Environment.NewLine)
+            .Select(static line => line.ToArray())
+            .ToArray();
+        var row = mainboard.Length;
+        var col = mainboard[0].Length;
+
+        return 0;
     }
 }

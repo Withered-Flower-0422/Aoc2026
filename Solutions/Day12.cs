@@ -5,7 +5,7 @@ namespace Aoc2026.Solutions;
 
 public class Day12 : Solution<string>
 {
-    public class Room(string[] rec, string[] mun)
+    private class Room(string[] rec, string[] mun)
     {
         private static readonly HashSet<(int, int)> _dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)];
         public Recursive Rec { get; } = new(rec);
