@@ -3,7 +3,7 @@ using Python.Runtime;
 
 namespace Aoc2026.Solutions;
 
-public class Day11 : Solution<long>, IPythonNeed
+public class Day11 : Solution<long>, IPythonNeeded
 {
     protected override long Part1(string input)
     {

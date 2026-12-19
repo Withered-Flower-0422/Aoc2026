@@ -4,7 +4,7 @@ using Python.Runtime;
 
 namespace Aoc2026.Utils;
 
-public interface IPythonNeed;
+public interface IPythonNeeded;
 
 public interface ISolution
 {
@@ -12,7 +12,7 @@ public interface ISolution
 
     public static void Solve(ISolution[] days)
     {
-        if (days.Any(day => day is IPythonNeed))
+        if (days.Any(day => day is IPythonNeeded))
         {
             Runtime.PythonDLL = File.ReadAllText("PythonDLLPath.txt");
             PythonEngine.Initialize();
