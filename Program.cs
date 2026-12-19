@@ -1,7 +1,7 @@
 ﻿using Aoc2026.Solutions;
-using static Aoc2026.Utils.Aoc2026;
+using Aoc2026.Utils;
 
-Solve([
+ISolution.Solve([
     // new Day01(),
     // new Day02(),
     // new Day03(),

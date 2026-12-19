@@ -1,11 +1,38 @@
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
+using Python.Runtime;
 
 namespace Aoc2026.Utils;
+
+public interface IPythonNeed;
 
 public interface ISolution
 {
     public void Solve();
+
+    public static void Solve(ISolution[] days)
+    {
+        if (days.Any(day => day is IPythonNeed))
+        {
+            Runtime.PythonDLL = File.ReadAllText("PythonDLLPath.txt");
+            PythonEngine.Initialize();
+            using (Py.GIL())
+            {
+                _Solve();
+            }
+            PythonEngine.Shutdown();
+        }
+        else
+        {
+            _Solve();
+        }
+
+        void _Solve()
+        {
+            foreach (var day in days)
+                day.Solve();
+        }
+    }
 }
 
 public abstract class Solution<T> : ISolution
